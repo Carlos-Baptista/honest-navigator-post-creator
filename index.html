@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-title" content="Post Creator">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="theme-color" content="#1C1B17">
-<meta name="app-version" content="v6">
+<meta name="app-version" content="v7">
 <link rel="apple-touch-icon" sizes="120x120" href="icon-120.png">
 <link rel="apple-touch-icon" sizes="152x152" href="icon-152.png">
 <link rel="apple-touch-icon" sizes="167x167" href="icon-167.png">
@@ -243,27 +243,18 @@ html,body{
 }
 
 #canvas{
+  position:relative;
+  z-index:1;   /* above the film: without a photo the canvas is transparent and the text shows over it */
   width:100%;
   height:100%;
   display:block;
 }
 
 .empty-state{
-  /* Película (design system): luz, grão e profundidade. É sempre escura, por isso
-     redefine localmente os tokens de texto para os valores de Noite. O texto fica acima da zona de luz. */
-  --color-text-base:   var(--stone-300);
-  --color-text-mid:    var(--stone-400);
-  --color-border-ui:   #7C6E63;
+  /* Película (design system): luz, grão e profundidade, por trás do canvas enquanto não há foto. */
   position:absolute;
   inset:0;
   isolation:isolate;
-  display:flex;
-  flex-direction:column;
-  align-items:center;
-  justify-content:center;
-  gap:12px;
-  text-align:center;
-  padding:0 40px 34%;
   background:var(--gradient-film);
   box-shadow:var(--edge-light);
   pointer-events:none;
@@ -276,26 +267,38 @@ html,body{
   opacity:var(--grain-opacity);
   mix-blend-mode:var(--grain-blend);
 }
-.empty-state > *{ position:relative; z-index:1; }
 
-.empty-state .glyph{
-  width:32px;
-  height:32px;
-  box-shadow:inset 0 0 0 1px var(--color-border-ui);
-  display:flex;
+/* Sem foto: toda a moldura escolhe a foto; este botão é a versão visível e de teclado.
+   Fica ao centro, ou mais acima quando o texto está ao meio, para não o tapar. */
+.empty-pick{
+  position:absolute;
+  z-index:2;
+  left:50%;
+  top:50%;
+  transform:translate(-50%,-50%);
+  display:inline-flex;
   align-items:center;
-  justify-content:center;
-  font-size:15px;
-  color:var(--color-text-mid);
-}
-
-.empty-state span.msg{
-  font-size:11px;
-  letter-spacing:var(--tracking-wide);
+  gap:8px;
+  min-height:var(--target-min);
+  padding:0 18px;
+  border:0;
+  border-radius:var(--radius-pill);
+  background:rgba(28,27,23,0.55);
+  box-shadow:inset 0 0 0 0.5px rgba(237,229,216,0.25);
+  color:var(--stone-100);
+  font-family:var(--font-ui);
+  font-size:var(--text-xs);
+  font-weight:var(--weight-medium);
+  letter-spacing:var(--tracking-wider);
   text-transform:uppercase;
-  color:var(--color-text-base);
-  line-height:1.6;
+  white-space:nowrap;
+  cursor:pointer;
+  transition:top var(--duration-slow) var(--ease-spring);
 }
+.empty-pick[data-spot="top"]{ top:22%; }
+#emptyState.section-hidden ~ .empty-pick{ display:none; }
+.canvas-frame:has(#emptyState:not(.section-hidden)){ cursor:pointer; }
+.canvas-zone:has(#emptyState:not(.section-hidden)) #uploadRow{ display:none; }   /* the frame is the button */
 
 /* Instagram safe zone (Reels), shape measured from the reference provided:
    column of icons on the right + caption/footer at the bottom, header at the top.
@@ -1049,15 +1052,13 @@ html,body{
   <div class="canvas-zone">
     <div class="canvas-frame" id="canvasFrame">
       <canvas id="canvas" width="1080" height="1920"></canvas>
-      <div class="empty-state" id="emptyState">
-        <div class="glyph">＋</div>
-        <span class="msg">carrega uma foto ou<br>um frame do clip</span>
-      </div>
+      <div class="empty-state" id="emptyState"></div>
+      <button type="button" class="empty-pick" id="emptyPick"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="16"/><circle cx="9" cy="10" r="1.6"/><path d="M21 16l-5-5-9 9"/></svg>Escolher foto</button>
       <div class="safe-zone-overlay section-hidden" id="safeZoneOverlay"></div>
     </div>
     <input type="file" id="fileInput" accept="image/*">
     <div id="uploadRow">
-      <button class="upload-btn" id="uploadBtn">Carregar imagem</button>
+      <button class="upload-btn" id="uploadBtn">Trocar imagem</button>
     </div>
     <div class="hint-row">
       <span id="dimsHint">1080 × 1920</span>
@@ -1209,6 +1210,7 @@ const ctx = canvas.getContext('2d');
 const fileInput = document.getElementById('fileInput');
 const uploadBtn = document.getElementById('uploadBtn');
 const emptyState = document.getElementById('emptyState');
+const emptyPick = document.getElementById('emptyPick');
 const exportBtn = document.getElementById('exportBtn');
 const statusHint = document.getElementById('statusHint');
 const dimsHint = document.getElementById('dimsHint');
@@ -1892,6 +1894,8 @@ textScaleSeg.addEventListener('click', (e) => {
 });
 
 uploadBtn.addEventListener('click', () => fileInput.click());
+// Without a photo the whole frame picks one (the "Escolher foto" button inside it bubbles here too).
+canvasFrame.addEventListener('click', () => { if (!emptyState.classList.contains('section-hidden')) fileInput.click(); });
 
 fileInput.addEventListener('change', async (e) => {
   const file = e.target.files[0];
@@ -2146,12 +2150,8 @@ function draw() {
   ctx.clearRect(0,0,W,H);
 
   if (state.bgMode === 'photo' || state.bgMode === 'overlay') {
-    if (page.img) {
-      drawPhotoBackground(page.img, state.bgMode === 'photo');
-    } else {
-      ctx.fillStyle = '#1C1B17';
-      ctx.fillRect(0,0,W,H);
-    }
+    // no photo yet: leave the canvas transparent, so the text is drawn over the film behind it
+    if (page.img) drawPhotoBackground(page.img, state.bgMode === 'photo');
     if (state.bgMode === 'overlay' && page.img) {
       ctx.save();
       ctx.fillStyle = '#000000';
@@ -2165,7 +2165,9 @@ function draw() {
 
   drawPageNumber();
 
-  if (!page.labelText && !page.contextText && !page.ctaText) { updateLegibility([]); return; }
+  const hasText = page.labelText || page.contextText || page.ctaText;
+  emptyPick.dataset.spot = hasText && positionParts().v === 'mid' ? 'top' : 'center';
+  if (!hasText) { updateLegibility([]); return; }
 
   const paddingX = Math.round(W * 0.06);
   const maxTextWidth = W - paddingX * 2 - Math.round(W*0.07);
