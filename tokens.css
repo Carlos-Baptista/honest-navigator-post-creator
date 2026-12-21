@@ -240,6 +240,7 @@
   --duration-pulse: 2.4s;
   --ease-standard:  cubic-bezier(0.4, 0, 0.2, 1);
   --ease-out:       cubic-bezier(0.2, 0.7, 0.2, 1);
+  --ease-spring:    cubic-bezier(.3, 1.35, .5, 1);   /* v1.6: cápsula que desliza, com uma pequena mola */
 
   --glow-orange:
     0 0 18px rgba(200,96,26,0.30),
