@@ -1,50 +1,18 @@
-/* Cópia de tokens.css do design system v2.1. Sem os itálicos (a app não os usa). */
-/* ═══════════════════════════════════════════════════════════════
-   THE HONEST NAVIGATOR — tokens.css  v2.1
-   Fonte única dos tokens. A documentação, o Editor de Capas, a
-   landing e a web app importam este ficheiro em vez de copiar valores.
-
-   Regras do sistema (inalteradas)
-   · zero border-radius (excepto o pulse dot, que é um círculo)
-   · divisórias sempre 0.5px, nunca 1px
-   · brackets "[ Label ]" só em navegação, nunca em botões de acção
-
-   TEMAS
-   · Noite é o tema base (:root).
-   · Dia aplica-se quando o sistema pede tema claro, ou à força com
-     <html data-theme="day">. Para forçar a noite: data-theme="night".
-
-   FONTE DE TÍTULOS (trocável)
-   · Por defeito: Besley.
-   · Para usar a Newsreader: <html data-display="newsreader">.
-     Os tokens --display-* ajustam peso, tracking e tamanho óptico.
-
-   MUDANÇAS face à v1.3 (ler antes de actualizar outros projectos)
-   · --font-display        Awesome Serif → Besley (OFL, ver fonts/)
-   · --ring-offset         3px → 0   (anel colado; v1.3 desenhava duas molduras)
-   · --color-focus         âmbar → osso (noite) / tinta (dia)
-   · Botões: Registo (deslocamento + sombra dura) substitui o hover
-     por mudança de cor. Light Chase fica reservado a 1 botão principal.
-   · NOVO tema Dia, tokens --display-*, --reg-*, --chase-*
-   · v2.1: Película, a superfície com luz e grão (--film-*, --grain-*,
-     --gradient-film, --edge-light e o componente .film). Ver secção
-     PELÍCULA no fim do ficheiro.
-   ═══════════════════════════════════════════════════════════════ */
+/* Tokens da app, alinhados com o design system v1.6 do site (dez 2026):
+   Fraunces nos títulos, regra de formas (o que se clica é cápsula), foco âmbar,
+   texto pequeno secundário em text-soft, sem Registo. Só o tema Noite está ativo:
+   os valores do tema Dia ficam abaixo, dormentes, para o voltar a ligar mais tarde
+   (basta tirar data-theme="night" do <html> e repor o seletor). */
+/* Regras que continuam: divisórias sempre 0.5px; Light Chase reservado ao botão
+   principal; Película (luz e grão, --film-*, --grain-*) no ecrã vazio. */
 
 /* ── Fontes (alojadas em ./fonts, subset latin) ──
    Para outras línguas, acrescentar os ficheiros latin-ext do pacote
    @fontsource-variable correspondente. Licenças em fonts/LICENSE-*.txt */
 @font-face {
-  font-family: "Besley";
-  src: url("fonts/besley-latin-wght-normal.woff2") format("woff2");
-  font-weight: 400 900; font-style: normal; font-display: swap;
-}
-/* Newsreader tem altura de maiúsculas menor (0.67 vs 0.75 do Besley):
-   size-adjust 112% iguala-as, para a troca não encolher os títulos. */
-@font-face {
-  font-family: "Newsreader";
-  src: url("fonts/newsreader-latin-opsz-normal.woff2") format("woff2");
-  font-weight: 200 800; font-style: normal; font-display: swap; size-adjust: 112%;
+  font-family: "Fraunces";
+  src: url("fonts/fraunces-latin-full-normal.woff2") format("woff2-variations");
+  font-weight: 100 900; font-style: normal; font-display: swap;
 }
 @font-face {
   font-family: "Anybody";
@@ -135,7 +103,7 @@
      error         5.15 /  4.87 /  4.57   AA                                 */
   --color-text-strong: var(--stone-100);
   --color-text-base:   var(--stone-300);
-  --color-text-mid:    var(--stone-500);
+  --color-text-mid:    var(--stone-400);   /* v1.6 text-soft: texto pequeno secundário (~6:1) */
   --color-orange-text: var(--orange-400);
   --color-sage:        var(--sage-400);
   --color-amber:       var(--amber-500);
@@ -154,9 +122,8 @@
   --color-success:     var(--sage-400);
   --color-warning:     var(--amber-500);
 
-  /* Foco: osso sobre tudo (13.79:1 sobre bg). Nunca se confunde com o
-     laranja de acção, que era o problema do âmbar da v1.3. */
-  --color-focus:       var(--stone-100);
+  /* Foco: âmbar (v1.6), 7.02:1 sobre bg */
+  --color-focus:       var(--amber-500);
 
   /* Decorativo — NUNCA para texto (dim 2.20 · faint 1.42 · ghost 1.14) */
   --color-dim:         #5A5048;
@@ -183,10 +150,6 @@
     drop-shadow(0 0 5px rgba(237,229,216,0.8))
     drop-shadow(0 0 12px rgba(200,160,80,0.4));
 
-  /* Registo: sombra dura dos botões */
-  --reg-shadow-ghost:   var(--color-orange-text);
-  --reg-shadow-primary: var(--color-text-strong);
-
   /* ═════════════ 2b. PELÍCULA — luz, grão e profundidade ═════════════
      Regras: uma só fonte de luz por ecrã; o texto fica acima da zona de
      luz (--film-zone); sem rosa-roxo; ícones em linha, sem emojis.
@@ -204,12 +167,13 @@
   --edge-light: inset 0 1px 0 rgba(237,229,216,0.12);   /* fio de luz no topo */
 
   /* ═════════════ 3. TIPOGRAFIA ═════════════ */
-  --font-display: 'Besley', Georgia, serif;
+  --font-display: 'Fraunces', Georgia, serif;
+  --font-display-axes: 'SOFT' 0, 'WONK' 0;   /* Fraunces afinada: sem formas tortas nem arredondadas */
   --font-ui:      'Anybody', system-ui, sans-serif;
 
-  /* Ajustes por fonte de títulos (ver [data-display] mais abaixo) */
-  --display-weight:   500;
-  --display-tracking: -0.005em;
+  --display-weight-hero: 250;   /* H1 */
+  --display-weight:   300;
+  --display-tracking: -0.01em;
   --display-leading:  1.1;
 
   --weight-light:   300;
@@ -258,6 +222,7 @@
   --control-h:    40px;
   --control-h-lg: 52px;
   --target-min:   44px;   /* aplicado com (pointer: coarse) */
+  --radius-pill:  999px;  /* regra de formas: o que se clica é cápsula; o que se lê ou vê é recto */
 
   /* ═════════════ 5. BORDAS, FOCO, CAMADAS ═════════════ */
   --border-hairline: 0.5px;
@@ -271,12 +236,10 @@
   --duration-fast:  0.2s;
   --duration-base:  0.35s;
   --duration-slow:  0.5s;
-  --duration-reg:   0.14s;    /* Registo */
   --duration-chase: 1.2s;
   --duration-pulse: 2.4s;
   --ease-standard:  cubic-bezier(0.4, 0, 0.2, 1);
   --ease-out:       cubic-bezier(0.2, 0.7, 0.2, 1);
-  --reg-offset:     3px;      /* deslocamento do Registo */
 
   --glow-orange:
     0 0 18px rgba(200,96,26,0.30),
@@ -356,16 +319,6 @@
   --glow-orange: 0 0 18px rgba(165,65,15,0.18);
 }
 
-/* ═════════════ FONTE DE TÍTULOS ALTERNATIVA ═════════════
-   Newsreader: peso leve e tracking mais fechado. O eixo de tamanho óptico
-   (opsz) liga-se sozinho e suaviza os traços finos a tamanhos grandes. */
-:root[data-display="newsreader"] {
-  --font-display:     'Newsreader', Georgia, serif;
-  --display-weight:   300;
-  --display-tracking: -0.015em;
-  --display-leading:  1.1;
-}
-
 /* ═════════════ BASE — acessibilidade por defeito ═════════════ */
 
 /* Foco visível. Anel colado: uma só moldura. */
@@ -383,6 +336,7 @@ a:not([class]):focus-visible,
   letter-spacing: var(--display-tracking);
   line-height: var(--display-leading);
   font-optical-sizing: auto;
+  font-variation-settings: var(--font-display-axes);
 }
 
 /* Movimento reduzido: tudo salta para o estado final. */
@@ -404,16 +358,14 @@ a:not([class]):focus-visible,
 .film {
   --color-text-strong: var(--stone-100);
   --color-text-base:   var(--stone-300);
-  --color-text-mid:    var(--stone-500);
+  --color-text-mid:    var(--stone-400);
   --color-orange:      var(--orange-500);
   --color-orange-text: var(--orange-400);
   --color-orange-fill: var(--orange-600);
   --color-on-fill:     var(--stone-100);
   --color-border-ui:   #7C6E63;
   --color-border-ui-hover: var(--stone-400);
-  --color-focus:       var(--stone-100);
-  --reg-shadow-ghost:   var(--orange-400);
-  --reg-shadow-primary: var(--stone-100);
+  --color-focus:       var(--amber-500);
 
   position: relative;
   isolation: isolate;

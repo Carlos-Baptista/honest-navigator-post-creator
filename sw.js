@@ -10,7 +10,7 @@ const ASSETS = [
   './manifest.json',
   './tokens.css',
   './fonts/besley-latin-wght-normal.woff2',
-  './fonts/newsreader-latin-opsz-normal.woff2',
+  './fonts/fraunces-latin-full-normal.woff2',
   './fonts/anybody-latin-wdth-normal.woff2',
   './icon-120.png',
   './icon-152.png',

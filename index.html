@@ -11,23 +11,17 @@
 <meta name="apple-mobile-web-app-title" content="Post Creator">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="theme-color" content="#1C1B17">
-<meta name="app-version" content="v3">
+<meta name="app-version" content="v4">
 <link rel="apple-touch-icon" sizes="120x120" href="icon-120.png">
 <link rel="apple-touch-icon" sizes="152x152" href="icon-152.png">
 <link rel="apple-touch-icon" sizes="167x167" href="icon-167.png">
 <link rel="apple-touch-icon" sizes="180x180" href="icon-180.png">
 <link rel="icon" type="image/png" href="icon-180.png">
 
-<script>
-/* Aparência guardada (tema e fonte dos títulos): aplicada antes de pintar, sem flash. */
-(function(){try{var a=JSON.parse(localStorage.getItem('postCreatorLook')||'null')||{},r=document.documentElement;
-if(a.theme==='day')r.setAttribute('data-theme','day');else if(a.theme==='system')r.removeAttribute('data-theme');
-if(a.display==='newsreader')r.setAttribute('data-display','newsreader');}catch(e){}})();
-</script>
 <link rel="stylesheet" href="tokens.css">
 
 <style>
-/* The interface always uses the design system fonts (Besley/Newsreader and Anybody, in tokens.css),
+/* The interface always uses the design system fonts (Fraunces and Anybody, in tokens.css),
    so it stays legible whatever font the user picks. Each person's brand (BrandHeading/BrandBody,
    loaded by the script) only applies to the exported content and the preview. */
 /* Cores, tipografia, espaçamento, foco e movimento vêm de tokens.css (design system). */
@@ -58,8 +52,9 @@ html,body{
 
 .masthead h1{
   font-family:var(--font-display);
-  font-weight:var(--display-weight);
-  font-size:26px;
+  font-weight:var(--display-weight-hero);
+  font-variation-settings:var(--font-display-axes);
+  font-size:28px;
   letter-spacing:var(--display-tracking);
   line-height:var(--display-leading);
   font-optical-sizing:auto;
@@ -127,6 +122,7 @@ html,body{
   line-height:var(--display-leading);
   font-optical-sizing:auto;
   font-size:24px;
+  font-variation-settings:var(--font-display-axes);
   color:var(--color-text-strong);
   margin:0 0 6px;
 }
@@ -159,6 +155,7 @@ html,body{
   margin-bottom:14px;
 }
 .font-upload-row .fu-name{
+  display:block;
   font-size:13px;
   color:var(--color-text-strong);
   overflow:hidden;
@@ -198,12 +195,14 @@ html,body{
   height:40px;
   padding:0;
   border:var(--border-ui) solid var(--color-border-ui);
+  border-radius:50%;
+  overflow:hidden;
   background:none;
   flex-shrink:0;
 }
 .color-row input[type=color]::-webkit-color-swatch-wrapper{ padding:0; }
-.color-row input[type=color]::-webkit-color-swatch{ border:0; }
-.color-row input[type=color]::-moz-color-swatch{ border:0; }
+.color-row input[type=color]::-webkit-color-swatch{ border:0; border-radius:50%; }
+.color-row input[type=color]::-moz-color-swatch{ border:0; border-radius:50%; }
 .color-row .cr-text{ flex:1; min-width:0; }
 .color-row .cr-role{
   display:block;
@@ -407,7 +406,7 @@ html,body{
 .field input[type=text],
 .gf-row{
   display:flex;
-  gap:8px;
+  gap:0;
   margin:-6px 0 14px;
 }
 .gf-row{ align-items:flex-start; }
@@ -440,16 +439,19 @@ html,body{
   font-family:var(--font-ui);
   font-weight:300;
   font-size:var(--text-input);
-  padding:9px 12px;
-  border-radius:0;
+  padding:9px 16px;
+  min-height:var(--target-min);
+  border-right:0;
+  border-radius:var(--radius-pill) 0 0 var(--radius-pill);
 }
 .gf-row input::placeholder{ color:var(--color-placeholder); font-weight:200; font-size:var(--text-base); opacity:1; }   /* o campo mantém 16px (sem zoom no iOS); só o exemplo é mais pequeno */
-.gf-row input:focus{ outline:2px solid var(--color-focus); outline-offset:0; border-color:var(--color-focus); }
+.gf-row input:focus{ outline:none; border-color:var(--color-focus); }
 .gf-row button{
   flex-shrink:0;
-  background:transparent;
-  border:var(--border-ui) solid var(--color-border-ui);
-  color:var(--color-text-base);
+  background:var(--color-orange-fill);
+  border:0;
+  border-radius:0 var(--radius-pill) var(--radius-pill) 0 !important;
+  color:var(--color-on-fill);
   font-family:var(--font-ui);
   font-size:var(--text-xs);
   letter-spacing:var(--tracking-wide);
@@ -510,14 +512,14 @@ html,body{
   margin-top:-6px;
   background:var(--color-orange);
   border:none;
-  border-radius:0;
+  border-radius:50%;
 }
 .field input[type=range]::-moz-range-thumb{
   width:14px;
   height:14px;
   background:var(--color-orange);
   border:none;
-  border-radius:0;
+  border-radius:50%;
 }
 
 .row-split{
@@ -536,6 +538,7 @@ html,body{
 .swatch{
   width:32px;
   height:32px;
+  border-radius:50%;
   border:var(--border-ui) solid var(--color-border-ui);
   position:relative;
   padding:0;
@@ -545,6 +548,7 @@ html,body{
   content:'';
   position:absolute;
   inset:-5px;
+  border-radius:50%;
   border:0.5px solid var(--color-text-mid);
 }
 
@@ -556,6 +560,7 @@ html,body{
 .page-tab{
   width:32px;
   height:32px;
+  border-radius:50%;
   display:flex;
   align-items:center;
   justify-content:center;
@@ -575,14 +580,11 @@ html,body{
   font-size:16px;
 }
 
-.tab-bar{
-  display:flex;
-  gap:20px;
-  margin:22px 0 20px;
-  padding-bottom:12px;
-  border-bottom:0.5px solid var(--color-border-mid);
-}
+.tab-bar{ margin:22px 0 20px; }
 .tab-bar button{
+  flex:1;
+  min-height:var(--control-h);
+  border-radius:var(--radius-pill);
   background:transparent;
   border:none;
   padding:0;
@@ -594,9 +596,6 @@ html,body{
   letter-spacing:var(--tracking-wider);
   text-transform:uppercase;
 }
-.tab-bar button.active{ color:var(--color-text-strong); }
-.tab-bar button.active::before{ content:'[\00a0' / ''; color:var(--color-text-mid); }
-.tab-bar button.active::after{ content:'\00a0]' / ''; color:var(--color-text-mid); }
 
 .tab-panel .pos-grid{ max-width:132px; margin:0 auto; }
 
@@ -630,16 +629,21 @@ html,body{
   content:'';
   position:absolute;
   top:50%; left:50%;
-  width:4px; height:4px;
+  width:6px; height:6px;
+  border-radius:50%;
   background:var(--color-dim);
   transform:translate(-50%,-50%);
 }
-.pos-grid button.active{ background:var(--color-forest); }
+.pos-grid button.active{ background:linear-gradient(180deg, rgba(237,229,216,0.16), rgba(232,190,120,0.08)); }
 .pos-grid button.active::after{ background:var(--color-text-strong); }
 
-.segmented{
+.segmented,.tab-bar{
   display:flex;
-  border:var(--border-ui) solid var(--color-border-ui);
+  padding:4px;
+  border:var(--border-hairline) solid rgba(237,229,216,0.12);
+  border-radius:var(--radius-pill);
+  background:rgba(34,32,24,0.6);
+  box-shadow:inset 0 1px 0 rgba(255,245,225,0.08);
 }
 .segmented button{
   flex:1;
@@ -652,12 +656,13 @@ html,body{
   font-weight:400;
   letter-spacing:var(--tracking-wider);
   text-transform:uppercase;
-  border-right:var(--border-ui) solid var(--color-border-ui);
-  cursor:pointer;transition:color var(--duration-fast);
+  min-height:var(--control-h);
+  border-radius:var(--radius-pill);
+  cursor:pointer;transition:color var(--duration-fast), background var(--duration-base);
 }
-.segmented button:last-child{ border-right:none; }
-.segmented button.active{
-  background:var(--color-forest);
+.segmented button.active,.tab-bar button.active{
+  background:linear-gradient(180deg, rgba(237,229,216,0.16), rgba(232,190,120,0.08));
+  box-shadow:inset 0 0 0 0.5px rgba(237,229,216,0.2), inset 0 1px 0 rgba(255,245,225,0.2), 0 0 20px rgba(200,160,64,0.18);
   color:var(--color-text-strong);
 }
 
@@ -687,10 +692,10 @@ html,body{
 .export-btn{
   display:block;
   width:100%;
-  height:52px;
+  height:56px;
   padding:0;
   background:var(--color-orange-fill);
-  border:var(--border-ui) solid var(--color-orange);
+  border:0;
   color:var(--color-on-fill);
   font-family:var(--font-ui);
   font-weight:var(--weight-medium);
@@ -708,7 +713,7 @@ html,body{
   color:var(--color-text-base);
   border-color:var(--color-border-ui);
 }
-.export-btn:disabled{ background:transparent; border-color:var(--color-border-mid); color:var(--color-text-mid); cursor:default; opacity:.7; }
+.export-btn:disabled{ background:transparent; border:var(--border-hairline) solid var(--color-border-mid); color:var(--color-text-mid); cursor:default; opacity:.7; }
 
 /* Update banner: fixed at the top (the toast lives at the bottom), so both can show at once. */
 .update-banner{
@@ -745,7 +750,7 @@ html,body{
   background:transparent;
   color:var(--color-text-base);
 }
-.update-actions #updateBtn{ background:var(--color-orange-fill); color:var(--color-on-fill); border-color:var(--color-orange); }
+.update-actions #updateBtn{ background:var(--color-orange-fill); color:var(--color-on-fill); border-color:transparent; }
 .app-version{
   text-align:center;
   margin-top:24px;
@@ -771,24 +776,22 @@ html,body{
   text-decoration:underline;
   text-underline-offset:2px;
 }
-/* Registo: no hover, o botão desloca-se 3px e ganha sombra dura; :active volta ao sítio. */
+/* Regra de formas (v1.6): o que se clica é cápsula; o que se lê ou vê é recto.
+   Botões fantasma com fio de 0.5px; o hover só muda a cor (sem Registo, sem outras sombras). */
 .brand-kit-btn,.upload-btn,.safe-zone-btn,.font-upload-row button,.gf-row button,.update-actions button,.export-btn{
-  transition:transform var(--duration-reg) var(--ease-standard), box-shadow var(--duration-reg) var(--ease-standard), color var(--duration-reg), border-color var(--duration-reg);
+  border-radius:var(--radius-pill);
+  min-height:var(--target-min);
+  transition:color var(--duration-fast), border-color var(--duration-fast), box-shadow var(--duration-base);
+}
+.brand-kit-btn,.upload-btn,.safe-zone-btn,.font-upload-row button,.update-actions button,.export-btn.secondary{
+  border:var(--border-hairline) solid var(--color-border-mid);
+  color:var(--color-text-base);
 }
 @media (hover:hover) and (pointer:fine) {
-  .brand-kit-btn:hover,.upload-btn:hover,.safe-zone-btn:hover,.font-upload-row button:hover,.gf-row button:hover,.update-actions button:hover,.export-btn.secondary:hover{
-    transform:translate(calc(var(--reg-offset) * -1), calc(var(--reg-offset) * -1));
-    box-shadow:var(--reg-offset) var(--reg-offset) 0 var(--reg-shadow-ghost);
+  .brand-kit-btn:hover,.upload-btn:hover,.safe-zone-btn:hover,.font-upload-row button:hover,.update-actions button:hover,.export-btn.secondary:hover{
     color:var(--color-text-strong);
-    border-color:var(--color-orange-text);
+    border-color:var(--color-text-mid);
   }
-  .export-btn:not(.secondary):not(:disabled):hover,.update-actions #updateBtn:hover{
-    transform:translate(calc(var(--reg-offset) * -1), calc(var(--reg-offset) * -1));
-    box-shadow:var(--reg-offset) var(--reg-offset) 0 var(--reg-shadow-primary);
-    color:var(--color-on-fill);
-    border-color:var(--color-orange);
-  }
-  .lw .export-btn:not(.secondary):not(:disabled):hover{ transform:none; box-shadow:none; }
   .segmented button:not(.active):hover{ color:var(--color-text-strong); }
   .page-tab:not(.active):hover{ color:var(--color-text-strong); border-color:var(--color-border-ui-hover); }
   .pos-grid button:not(.active):hover{ background:color-mix(in srgb, var(--color-text-strong) 8%, transparent); }
@@ -802,12 +805,14 @@ html,body{
   .field input[type=text]:hover,
   .field textarea:hover{ border-color:var(--color-border-ui-hover); }
 }
-.brand-kit-btn:active,.upload-btn:active,.safe-zone-btn:active,.font-upload-row button:active,.gf-row button:active,.update-actions button:active,.export-btn:active{ transform:none; box-shadow:none; }
+/* Botão principal: brilho âmbar suave em hover e foco (v1.6) */
+.export-btn:not(.secondary):not(:disabled):focus-visible,.update-actions #updateBtn:focus-visible{ box-shadow:0 0 28px rgba(200,160,64,0.28); }
+@media (hover:hover) { .export-btn:not(.secondary):not(:disabled):hover,.update-actions #updateBtn:hover{ box-shadow:0 0 28px rgba(200,160,64,0.28); } }
 
 /* Light Chase (botão principal): rect com pathLength=100, traço 12/88. */
 .lw{ position:relative; }
 .chase{ position:absolute; inset:0; width:100%; height:100%; pointer-events:none; overflow:visible; filter:var(--chase-glow-primary); }
-.chase rect{ fill:none; stroke:var(--color-text-strong); stroke-width:1.5; stroke-linecap:round; stroke-dasharray:12 88; stroke-dashoffset:0; opacity:0; }
+.chase rect{ fill:none; stroke:var(--chase-stroke); stroke-width:1.5; stroke-linecap:round; stroke-dasharray:12 88; stroke-dashoffset:0; opacity:0; }
 @keyframes chase{ 0%{ stroke-dashoffset:0; opacity:0 } 8%{ opacity:1 } 88%{ opacity:1 } 100%{ stroke-dashoffset:-100; opacity:0 } }
 .lw:active rect,.lw:has(.export-btn:focus-visible) rect,.lw.chase-once rect{ animation:chase var(--duration-chase) var(--ease-standard) 1 forwards; }
 @media (hover:hover) { .lw:hover rect{ animation:chase var(--duration-chase) var(--ease-standard) 1 forwards; } }
@@ -1006,23 +1011,6 @@ html,body{
     <input type="file" id="importBrandInput" accept=".json,application/json,text/plain" style="display:none;">
     <button type="button" class="reset-link" id="resetBrandBtn">repor Honest Navigator (predefinição)</button>
 
-    <div class="section-label">Aspeto da interface</div>
-    <div class="field">
-      <label id="lblTheme">Tema</label>
-      <div class="segmented" id="themeSeg" role="group" aria-labelledby="lblTheme">
-        <button type="button" data-look="night">Noite</button>
-        <button type="button" data-look="day">Dia</button>
-        <button type="button" data-look="system">Sistema</button>
-      </div>
-    </div>
-    <div class="field" style="margin-bottom:0;">
-      <label id="lblDisplay">Fonte dos títulos</label>
-      <div class="segmented" id="displaySeg" role="group" aria-labelledby="lblDisplay">
-        <button type="button" data-look="besley">Besley</button>
-        <button type="button" data-look="newsreader">Newsreader</button>
-      </div>
-    </div>
-    <p class="brand-note">Só muda a interface do editor, de imediato. As capas exportadas usam sempre o teu estilo (fontes e cores acima).</p>
   </div>
 
   <div class="panel" style="padding-bottom:4px;">
@@ -1185,7 +1173,7 @@ html,body{
     </div>
   </div>
 
-  <span class="lw lw-p export-wrap"><button class="export-btn" id="exportBtn" disabled>Exportar imagem</button><svg class="chase" aria-hidden="true" focusable="false"><rect x="0" y="0" width="100%" height="100%" pathLength="100"/></svg></span>
+  <span class="lw lw-p export-wrap"><button class="export-btn" id="exportBtn" disabled>Exportar imagem</button><svg class="chase" aria-hidden="true" focusable="false"><rect x="0" y="0" width="100%" height="100%" rx="28" pathLength="100"/></svg></span>
   <button class="export-btn secondary section-hidden" id="exportAllBtn">Exportar todas as páginas</button>
   <button type="button" class="reset-link" id="resetLink">recomeçar</button>
   <p class="app-version" id="appVersion"></p>
@@ -2878,40 +2866,6 @@ document.addEventListener('visibilitychange', () => {
   if (document.visibilityState === 'visible') checkForUpdate();
 });
 setTimeout(checkForUpdate, 3000);
-
-// ---------- Aparência da interface (design system: tema Noite/Dia e fonte dos títulos) ----------
-const LOOK_KEY = 'postCreatorLook';
-const THEME_COLORS = { night:'#1C1B17', day:'#EFE9DD' };
-function readLook() {
-  try {
-    const v = JSON.parse(localStorage.getItem(LOOK_KEY) || 'null') || {};
-    return { theme: ['night','day','system'].includes(v.theme) ? v.theme : 'night', display: v.display === 'newsreader' ? 'newsreader' : 'besley' };
-  } catch (e) { return { theme:'night', display:'besley' }; }
-}
-function applyLook(look) {
-  const root = document.documentElement;
-  if (look.theme === 'system') root.removeAttribute('data-theme'); else root.setAttribute('data-theme', look.theme);
-  if (look.display === 'newsreader') root.setAttribute('data-display', 'newsreader'); else root.removeAttribute('data-display');
-  const light = look.theme === 'day' || (look.theme === 'system' && window.matchMedia && matchMedia('(prefers-color-scheme: light)').matches);
-  const meta = document.querySelector('meta[name="theme-color"]');
-  if (meta) meta.setAttribute('content', light ? THEME_COLORS.day : THEME_COLORS.night);
-  document.querySelectorAll('#themeSeg button').forEach((b) => b.classList.toggle('active', b.dataset.look === look.theme));
-  document.querySelectorAll('#displaySeg button').forEach((b) => b.classList.toggle('active', b.dataset.look === look.display));
-}
-let currentLook = readLook();
-applyLook(currentLook);
-function saveLook(patch) {
-  currentLook = Object.assign({}, currentLook, patch);
-  try { localStorage.setItem(LOOK_KEY, JSON.stringify(currentLook)); } catch (e) { /* sem armazenamento: só nesta sessão */ }
-  applyLook(currentLook);
-}
-document.querySelectorAll('#themeSeg button').forEach((b) => b.addEventListener('click', () => saveLook({ theme: b.dataset.look })));
-document.querySelectorAll('#displaySeg button').forEach((b) => b.addEventListener('click', () => saveLook({ display: b.dataset.look })));
-if (window.matchMedia) {
-  const mq = matchMedia('(prefers-color-scheme: light)');
-  const onScheme = () => { if (currentLook.theme === 'system') applyLook(currentLook); };
-  if (mq.addEventListener) mq.addEventListener('change', onScheme);
-}
 
 // ---------- Acessibilidade: estado dos botões de seleção e nomes da grelha de posição ----------
 (function () {
