@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-title" content="Post Creator">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="theme-color" content="#1C1B17">
-<meta name="app-version" content="v2">
+<meta name="app-version" content="v3">
 <link rel="apple-touch-icon" sizes="120x120" href="icon-120.png">
 <link rel="apple-touch-icon" sizes="152x152" href="icon-152.png">
 <link rel="apple-touch-icon" sizes="167x167" href="icon-167.png">
@@ -1229,6 +1229,13 @@ let latestVersion = '';      // the newer version the banner is about
 let updateArmed = false;     // true after the first tap when photos would be lost
 const canvasFrame = document.getElementById('canvasFrame');
 const safeZoneOverlay = document.getElementById('safeZoneOverlay');
+// The frame height is fixed in px at start and on rotation: viewport units (vh/svh) can change while the
+// browser bars hide on scroll, which resized the frame and re-wrapped the empty-state text.
+function lockFrameHeight() {
+  canvasFrame.style.height = Math.round(Math.min(400, Math.max(220, window.innerHeight * 0.44))) + 'px';
+}
+lockFrameHeight();
+if (window.matchMedia) matchMedia('(orientation: portrait)').addEventListener('change', () => setTimeout(lockFrameHeight, 300));
 const safeZoneBtn = document.getElementById('safeZoneBtn');
 let safeZoneVisible = false;
 const photoOnlyControls = document.getElementById('photoOnlyControls');
