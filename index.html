@@ -668,7 +668,8 @@ html,body{
   margin-top:2px;
 }
 .checkbox-row input{ width:16px; height:16px; accent-color:var(--color-orange); }
-.checkbox-row span{
+.checkbox-row label{
+  display:inline; margin:0; font-weight:300; cursor:pointer;
   font-size:11px;
   letter-spacing:var(--tracking-wide);
   text-transform:uppercase;
@@ -797,7 +798,7 @@ html,body{
   .gf-suggest button:hover{ background:color-mix(in srgb, var(--color-text-strong) 8%, transparent); color:var(--color-text-strong); }
   .swatch:hover{ border-color:var(--color-border-ui-hover); }
   .reset-link:hover{ color:var(--color-text-strong); }
-  .checkbox-row:hover span{ color:var(--color-text-strong); }
+  .checkbox-row:hover label{ color:var(--color-text-strong); }
   .field input[type=text]:hover,
   .field textarea:hover{ border-color:var(--color-border-ui-hover); }
 }
@@ -958,7 +959,7 @@ html,body{
     <div class="color-row">
       <input type="color" id="colorBase">
       <div class="cr-text">
-        <span class="cr-role">Base</span>
+        <label class="cr-role" for="colorBase">Base</label>
         <span class="cr-desc">Fundo principal (modo Sólido)</span>
       </div>
       <span class="cr-hex" id="hexBase">#1C1B17</span>
@@ -966,7 +967,7 @@ html,body{
     <div class="color-row">
       <input type="color" id="colorText">
       <div class="cr-text">
-        <span class="cr-role">Texto</span>
+        <label class="cr-role" for="colorText">Texto</label>
         <span class="cr-desc">Cor de texto principal</span>
       </div>
       <span class="cr-hex" id="hexText">#EDE5D8</span>
@@ -974,7 +975,7 @@ html,body{
     <div class="color-row">
       <input type="color" id="colorAccent">
       <div class="cr-text">
-        <span class="cr-role">Acento</span>
+        <label class="cr-role" for="colorAccent">Acento</label>
         <span class="cr-desc">Rótulos, botão de exportar</span>
       </div>
       <span class="cr-hex" id="hexAccent">#C8601A</span>
@@ -982,7 +983,7 @@ html,body{
     <div class="color-row">
       <input type="color" id="colorSecondary">
       <div class="cr-text">
-        <span class="cr-role">Secundária</span>
+        <label class="cr-role" for="colorSecondary">Secundária</label>
         <span class="cr-desc">Alternativa ao acento</span>
       </div>
       <span class="cr-hex" id="hexSecondary">#909C78</span>
@@ -990,7 +991,7 @@ html,body{
     <div class="color-row">
       <input type="color" id="colorLight">
       <div class="cr-text">
-        <span class="cr-role">Clara</span>
+        <label class="cr-role" for="colorLight">Clara</label>
         <span class="cr-desc">Tom mais claro de apoio</span>
       </div>
       <span class="cr-hex" id="hexLight">#C8A040</span>
@@ -1026,16 +1027,16 @@ html,body{
 
   <div class="panel" style="padding-bottom:4px;">
     <div class="field">
-      <label>Formato</label>
-      <div class="segmented" id="formatSeg">
+      <label id="lblFormat">Formato</label>
+      <div class="segmented" id="formatSeg" role="group" aria-labelledby="lblFormat">
         <button data-format="reel" class="active">Reel</button>
         <button data-format="carousel">Carrossel</button>
         <button data-format="square">Quadrado</button>
       </div>
     </div>
     <div class="field" style="margin-bottom:0;">
-      <label>Fundo</label>
-      <div class="segmented" id="bgSeg">
+      <label id="lblBg">Fundo</label>
+      <div class="segmented" id="bgSeg" role="group" aria-labelledby="lblBg">
         <button data-bg="photo" class="active">Foto</button>
         <button data-bg="overlay">Overlay</button>
         <button data-bg="solid">Sólido</button>
@@ -1073,8 +1074,8 @@ html,body{
   <div class="panel" style="padding-top:4px;">
 
     <div class="field section-hidden" id="pagesField">
-      <label>Páginas</label>
-      <div class="page-tabs" id="pageTabs"></div>
+      <label id="lblPages">Páginas</label>
+      <div class="page-tabs" id="pageTabs" role="group" aria-labelledby="lblPages"></div>
       <button type="button" class="reset-link" id="removePageLink" style="text-align:left;margin-top:10px;">remover esta página</button>
     </div>
 
@@ -1086,15 +1087,15 @@ html,body{
 
     <div class="tab-panel" id="tabText">
       <div class="field">
-        <label>Rótulo (a frase principal)</label>
+        <label for="labelText">Rótulo (a frase principal)</label>
         <textarea id="labelText" rows="2" placeholder="Ex: Quem Nunca Desliga&#10;(Enter para quebra de linha própria)" maxlength="140"></textarea>
       </div>
       <div class="field">
-        <label>Linha de contexto (opcional)</label>
+        <label for="contextText">Linha de contexto (opcional)</label>
         <textarea id="contextText" rows="2" placeholder="Ex: não é cansaço físico, é mental" maxlength="200"></textarea>
       </div>
       <div class="field" style="margin-bottom:0;">
-        <label>Rodapé (opcional, linha final)</label>
+        <label for="ctaText">Rodapé (opcional, linha final)</label>
         <textarea id="ctaText" rows="2" placeholder="Ex: manda isto a quem também nunca desliga" maxlength="160"></textarea>
       </div>
     </div>
@@ -1102,46 +1103,46 @@ html,body{
     <div class="tab-panel section-hidden" id="tabStyle">
       <div id="photoOnlyControls">
         <div class="field" id="accentField">
-          <label>Cor do rótulo</label>
-          <div class="swatches" id="swatchesAccent"></div>
+          <label id="lblAccent">Cor do rótulo</label>
+          <div class="swatches" id="swatchesAccent" role="group" aria-labelledby="lblAccent"></div>
         </div>
         <div class="field" style="margin-bottom:0;">
-          <label>Estilo da caixa</label>
-          <div class="segmented" id="styleSeg">
+          <label id="lblBoxStyle">Estilo da caixa</label>
+          <div class="segmented" id="styleSeg" role="group" aria-labelledby="lblBoxStyle">
             <button data-style="solid" class="active">Sólido</button>
             <button data-style="none">Sem caixa</button>
           </div>
         </div>
         <div class="field section-hidden" id="noBoxColorField" style="margin:20px 0 0;">
-          <label>Cor do texto</label>
-          <div class="swatches" id="swatchesNoBox"></div>
+          <label id="lblNoBox">Cor do texto</label>
+          <div class="swatches" id="swatchesNoBox" role="group" aria-labelledby="lblNoBox"></div>
         </div>
       </div>
 
       <div id="overlayOnlyControls" class="section-hidden">
         <div class="field">
-          <label>Cor do texto</label>
-          <div class="swatches" id="swatchesOverlayText"></div>
+          <label id="lblOverlayText">Cor do texto</label>
+          <div class="swatches" id="swatchesOverlayText" role="group" aria-labelledby="lblOverlayText"></div>
         </div>
         <div class="field" style="margin-bottom:0;">
-          <label>Opacidade do overlay</label>
+          <label for="overlayOpacitySlider">Opacidade do overlay</label>
           <input type="range" id="overlayOpacitySlider" min="0" max="90" value="45">
         </div>
       </div>
 
       <div id="solidOnlyControls" class="section-hidden">
         <div class="field">
-          <label>Cor de fundo</label>
-          <div class="swatches" id="swatchesBg"></div>
+          <label id="lblBgColor">Cor de fundo</label>
+          <div class="swatches" id="swatchesBg" role="group" aria-labelledby="lblBgColor"></div>
         </div>
         <div class="field">
-          <label>Cor do texto</label>
-          <div class="swatches" id="swatchesTextColor"></div>
+          <label id="lblTextColor">Cor do texto</label>
+          <div class="swatches" id="swatchesTextColor" role="group" aria-labelledby="lblTextColor"></div>
         </div>
         <div class="field" style="margin-bottom:0;">
           <div class="checkbox-row">
             <input type="checkbox" id="textureToggle" checked>
-            <span>Grelha com pontos (subtil)</span>
+            <label for="textureToggle">Grelha com pontos (subtil)</label>
           </div>
         </div>
       </div>
@@ -1149,8 +1150,8 @@ html,body{
 
     <div class="tab-panel section-hidden" id="tabPosition">
       <div class="field">
-        <label>Posição</label>
-        <div class="pos-grid" id="posGrid">
+        <label id="lblPos">Posição</label>
+        <div class="pos-grid" id="posGrid" role="group" aria-labelledby="lblPos">
           <button data-pos="top-left"></button>
           <button data-pos="top-center" class="active"></button>
           <button data-pos="top-right"></button>
@@ -1163,20 +1164,20 @@ html,body{
         </div>
       </div>
       <div class="field">
-        <label>Ajuste fino vertical</label>
+        <label for="offsetSlider">Ajuste fino vertical</label>
         <input type="range" id="offsetSlider" min="-300" max="300" value="0">
       </div>
       <div class="field">
-        <label>Tamanho do texto</label>
-        <div class="segmented" id="textScaleSeg">
+        <label id="lblScale">Tamanho do texto</label>
+        <div class="segmented" id="textScaleSeg" role="group" aria-labelledby="lblScale">
           <button data-scale="0.8">Pequeno</button>
           <button data-scale="1" class="active">Médio</button>
           <button data-scale="1.25">Grande</button>
         </div>
       </div>
       <div class="field" style="margin-bottom:0;">
-        <label>Alinhamento do rodapé</label>
-        <div class="segmented" id="ctaAlignSeg">
+        <label id="lblCtaAlign">Alinhamento do rodapé</label>
+        <div class="segmented" id="ctaAlignSeg" role="group" aria-labelledby="lblCtaAlign">
           <button data-cta="left">Esquerda</button>
           <button data-cta="center" class="active">Centro</button>
         </div>
@@ -1269,7 +1270,8 @@ function sanitizeBrand(raw) {
     const v = raw.colors[k];
     colors[k] = (typeof v === 'string' && HEX_RE.test(v)) ? v.toUpperCase() : d.colors[k];
   }
-  const fontOk = (u) => typeof u === 'string' && u.startsWith('data:') && u.length < MAX_FONT_URL_CHARS;
+  // base64 only: a quote or bracket inside the URI could add a second, remote url() to the font source
+  const fontOk = (u) => typeof u === 'string' && u.length < MAX_FONT_URL_CHARS && /^data:[\w.+\/-]*;base64,[A-Za-z0-9+\/=]+$/.test(u);
   const nameOf = (n) => (typeof n === 'string' && n.trim()) ? n.trim().slice(0, 80) : 'fonte personalizada';
   const hCustom = fontOk(raw.headingFontUrl);
   const bCustom = fontOk(raw.bodyFontUrl);
