@@ -4,9 +4,9 @@ Cria capas de reels e carrosséis fiéis a uma marca, diretamente no telemóvel,
 
 Corre inteiramente no browser: **sem backend, sem conta, sem upload**. As fotos e os textos nunca saem do dispositivo. A única exceção é opcional: ao escolher uma fonte do Google Fonts (ver abaixo), a app faz um pedido ao Google.
 
-**Design system:** a interface segue o design system v1.6 do site (`tokens.css`): títulos em Fraunces, regra de formas (o que se clica é cápsula; o que se lê ou vê é recto), seletores em pill de vidro, foco âmbar, contrastes AA, Light Chase no botão "Exportar imagem" e a Película (luz e grão) no ecrã vazio. Por agora só existe o tema Noite; os valores do tema Dia ficam em `tokens.css`, prontos para voltar. A interface não muda as capas exportadas, que usam sempre o teu estilo (por omissão, Besley e Anybody).
+**Design system:** a interface segue o design system v1.6 do site (`tokens.css`): títulos em Fraunces, regra de formas (o que se clica é cápsula; o que se lê ou vê é recto), seletores em pill de vidro, foco âmbar, contrastes AA, Light Chase no botão "Exportar imagem" e a Película (luz e grão) no ecrã vazio. Por agora só existe o tema Noite; os valores do tema Dia ficam em `tokens.css`, prontos para voltar. A interface não muda as capas exportadas, que usam sempre o teu estilo (por omissão, Fraunces e Anybody).
 
-**Fontes e licenças:** Fraunces (interface), Besley (títulos das capas, por omissão) e Anybody, todas SIL OFL, autoalojadas em `fonts/` com as respetivas licenças.
+**Fontes e licenças:** Fraunces (títulos da interface e das capas, por omissão) e Anybody, todas SIL OFL, autoalojadas em `fonts/` com as respetivas licenças.
 
 ## Como usar
 
@@ -92,7 +92,7 @@ node test_sw.js
 
 ```
 index.html   manifest.json   sw.js
-fonts/        (Fraunces, Besley, Anybody e licenças OFL)
+fonts/        (Fraunces, Anybody e licenças OFL)
 tokens.css    (tokens alinhados com o design system v1.6 do site)
 tests/
 icon-120.png  icon-152.png  icon-167.png  icon-180.png  icon-192.png  icon-512.png
